@@ -1,0 +1,72 @@
+/* UI 底層規則：變數。換專案時只改 --h 與 --accent。 */
+:root {
+  color-scheme: light;
+  --h: 265;                                   /* 主色色相：所有灰色都跟著它（C1、C2） */
+  --accent: oklch(0.55 0.22 var(--h));        /* 10%：動作、選中（S5） */
+  /* 色相 130–230（綠、青）配白字時，--accent 明度降到 0.50；色相 0–50（紅、橘）會和 --danger 撞色，要換主色或改危險色的表現方式 */
+  --on-accent: #fff;
+  --accent-text: oklch(0.47 0.20 var(--h));   /* 主色當文字或圖示時用這個，對比才夠 */
+  --accent-soft: oklch(0.94 0.03 var(--h));
+
+  /* 表面：越近越亮（S4），用底色分區（C3） */
+  --base:     oklch(0.945 0.012 var(--h));    /* 60% 背景 */
+  --surface:  oklch(0.995 0.002 var(--h));    /* 30% 卡片 */
+  --raised:   oklch(0.965 0.008 var(--h));    /* 卡片內的分區、次要按鈕 */
+  --overlay:  oklch(1 0 0);                   /* 選單、對話框 */
+  --field-line: oklch(0.62 0.03 var(--h));    /* 只給輸入框 */
+
+  --text:   oklch(0.24 0.025 var(--h));
+  --text-2: oklch(0.47 0.03 var(--h));
+
+  /* 語意色：一色一義（C7）。soft 當淡底，本色給圖示與文字（C5） */
+  --danger:  oklch(0.52 0.20 25);   --danger-soft:  oklch(0.95 0.025 25);
+  --warning: oklch(0.50 0.11 70);   --warning-soft: oklch(0.95 0.04 85);
+  --success: oklch(0.48 0.12 155);  --success-soft: oklch(0.95 0.03 155);
+
+  /* 資料色：鄰近色 + 一個對比色（C8），只用在圖表 */
+  --data-1: var(--accent);
+  --data-2: oklch(0.70 0.13 calc(var(--h) - 25));
+  --data-3: oklch(0.45 0.16 calc(var(--h) + 15));
+  --data-4: oklch(0.80 0.08 calc(var(--h) - 10));
+  --data-pop: oklch(0.70 0.17 calc(var(--h) + 150));
+  --data-mute: oklch(0.86 0.02 var(--h));
+
+  /* 4 點間距（S2） */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px;
+  --s6: 24px; --s8: 32px; --s12: 48px; --s16: 64px;
+
+  /* 三層陰影（S3） */
+  --shadow-card:
+    0 8px 24px -12px oklch(0.3 0.05 var(--h) / .14),
+    0 1px 2px oklch(0.3 0.05 var(--h) / .08),
+    inset 0 1px 0 #fff;
+  --shadow-float:
+    0 24px 48px -12px oklch(0.3 0.05 var(--h) / .25),
+    0 2px 4px oklch(0.3 0.05 var(--h) / .12),
+    inset 0 1px 0 #fff;
+}
+
+/* 深色：在 <html> 加 data-theme="dark"；跟隨系統時，把這段複製進 prefers-color-scheme */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: oklch(0.56 0.20 var(--h));
+  --accent-text: oklch(0.80 0.10 var(--h));
+  --accent-soft: oklch(0.30 0.06 var(--h));
+  --base:    oklch(0.145 0.006 var(--h));     /* ≈ #09090B */
+  --surface: oklch(0.21 0.008 var(--h));      /* ≈ #18181B */
+  --raised:  oklch(0.275 0.009 var(--h));     /* ≈ #27272A */
+  --overlay: oklch(0.37 0.013 var(--h));      /* ≈ #3F3F46 */
+  --field-line: oklch(0.55 0.02 var(--h));
+  --text:   oklch(0.97 0.004 var(--h));
+  --text-2: oklch(0.76 0.015 var(--h));
+  --danger:  oklch(0.76 0.14 25);   --danger-soft:  oklch(0.29 0.06 25);
+  --warning: oklch(0.82 0.13 85);   --warning-soft: oklch(0.29 0.05 85);
+  --success: oklch(0.80 0.14 155);  --success-soft: oklch(0.28 0.05 155);
+  --data-mute: oklch(0.36 0.012 var(--h));
+  --shadow-card:  0 24px 48px -12px #00000073, 0 2px 4px #00000099, inset 0 1px 0 #ffffff14;
+  --shadow-float: var(--shadow-card);
+}
+
+/* 同心圓角（S1）：外層設 --r 與 --p，直接子層的 .inner 自動算出內圓角 */
+.shell { --r: 24px; --p: 16px; border-radius: var(--r); padding: var(--p); }
+.shell > .inner { border-radius: max(0px, calc(var(--r) - var(--p))); }

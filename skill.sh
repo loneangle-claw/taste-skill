@@ -12,6 +12,7 @@ declare -A SKILLS=(
   [redesign-skill]="skills/redesign-skill/SKILL.md"
   [soft-skill]="skills/soft-skill/SKILL.md"
   [output-skill]="skills/output-skill/SKILL.md"
+  [ui-foundation-skill]="skills/ui-foundation-skill/SKILL.md"
   [minimalist-skill]="skills/minimalist-skill/SKILL.md"
   [brutalist-skill]="skills/brutalist-skill/SKILL.md"
   [stitch-skill]="skills/stitch-skill/SKILL.md"
